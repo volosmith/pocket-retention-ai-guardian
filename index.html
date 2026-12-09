@@ -77,13 +77,13 @@
           </article>
 
           <article class="kpi-card" style="--kpi-accent: var(--accent-primary);">
-            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="first_renewal">Базовий First Renewal Rate</span></div>
+            <div class="kpi-label">Базовий First Renewal Rate</div>
             <div class="kpi-value" id="kpi-renewal-rate">71.0%</div>
             <div class="kpi-sub" id="kpi-renewal-sub">252 із 355 платних продовжили</div>
           </article>
 
           <article class="kpi-card" style="--kpi-accent: var(--accent-danger);">
-            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="tech_churn">Частка тех. скасувань</span></div>
+            <div class="kpi-label">Частка тех. скасувань</div>
             <div class="kpi-value" id="kpi-tech-churn">34.1%</div>
             <div class="kpi-sub" id="kpi-tech-sub">28 із 82 скасувань (вище за ціну 19.5%)</div>
           </article>
@@ -131,12 +131,12 @@
               <div class="kv-item"><span>Стратифікація</span><span class="kv-val">DE + budgeting</span></div>
             </div>
             <div class="kv-list">
-              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="first_renewal">Основна метрика</span></span><span class="kv-val">First Renewal (+5 п.п.)</span></div>
-              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="breakeven">Точка беззбитковості</span></span><span class="kv-val">+0.01 п.п. (Lite)</span></div>
+              <div class="kv-item"><span>Основна метрика</span><span class="kv-val">First Renewal (+5 п.п.)</span></div>
+              <div class="kv-item"><span>Точка беззбитковості</span><span class="kv-val">+0.01 п.п. (Lite)</span></div>
             </div>
             <div class="kv-list">
-              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="guardrails">Guardrail: AI-бюджет</span></span><span class="kv-val">7.5% (&lt;=10% ліміту)</span></div>
-              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="ml_eval">ML Offline Eval</span></span><span class="kv-val">27% → 4% помилок</span></div>
+              <div class="kv-item"><span>Guardrail: AI-бюджет</span><span class="kv-val">7.5% (&lt;=10% ліміту)</span></div>
+              <div class="kv-item"><span>Guardrail: False Positives</span><span class="kv-val">&lt; 2% + «Відмінити»</span></div>
             </div>
           </div>
         </article>
@@ -198,13 +198,12 @@
           <article class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">Спростування гіпотези AI Insights (<span class="term-tip" tabindex="0" data-term="confounding">Confounding</span>)</h2>
-                <p class="card-desc">Стовпці: First Renewal (%) · Червона лінія: частка збоїв <span class="term-tip" tabindex="0" data-term="sync_failed">sync_failed</span> (%)</p>
+                <h2 class="card-title">Спростування гіпотези AI Insights (Confounding)</h2>
+                <p class="card-desc">Стовпці: First Renewal (%) · Червона лінія: частка збоїв sync_failed (%)</p>
               </div>
               <div class="segmented-control" role="group" aria-label="Стратифікація AI Insights">
-                <button type="button" class="segmented-btn" data-ai-strat="all" aria-pressed="true">Усі</button>
-                <button type="button" class="segmented-btn" data-ai-strat="gte10" aria-pressed="false">&gt;=10 транз.</button>
-                <button type="button" class="segmented-btn" data-ai-strat="clean_vs_tech" aria-pressed="false">Чисті vs Техзбій</button>
+                <button type="button" class="segmented-btn" data-ai-strat="all" aria-pressed="true">Усі платні</button>
+                <button type="button" class="segmented-btn" data-ai-strat="gte10" aria-pressed="false">&gt;=10 транзакцій</button>
               </div>
             </div>
             <div id="chart-ai-confounding" class="chart-container"></div>
@@ -247,13 +246,13 @@
           </article>
 
           <article class="kpi-card" style="--kpi-accent: var(--accent-cyan);">
-            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="ltv_4m">Додатковий LTV (4 міс)</span></div>
+            <div class="kpi-label">Додатковий LTV (4 міс)</div>
             <div class="kpi-value" id="ue-ltv-val">$30.13</div>
             <div class="kpi-sub" id="ue-margin-sub">Маржа $7.53/міс × 4 міс</div>
           </article>
 
           <article class="kpi-card" style="--kpi-accent: var(--accent-indigo);">
-            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="breakeven">Точка беззбитковості</span></div>
+            <div class="kpi-label">Точка беззбитковості</div>
             <div class="kpi-value" id="ue-breakeven-val">+0.01 п.п.</div>
             <div class="kpi-sub" id="ue-breakeven-sub">Окупається миттєво</div>
           </article>
@@ -308,8 +307,7 @@
 
               <div style="text-align:center;">
                 <div id="chart-budget-gauge"></div>
-                <p class="card-desc">Ліміт AI-бюджету = <strong>10% <span class="term-tip" tabindex="0" data-term="net_revenue">Net Revenue</span></strong> (вкл. $0.06 поточного AI Insights)</p>
-                <p class="card-desc" style="font-family:var(--font-mono);font-size:0.74rem;margin-top:6px;">Токени Guardian: 1 500 in / 300 out (дельта подій) vs Coach: 12 000 in / 600 out</p>
+                <p class="card-desc">Ліміт AI-бюджету = <strong>10% Net Revenue</strong> (вкл. $0.06 поточного AI Insights)</p>
               </div>
             </div>
           </article>
@@ -323,9 +321,6 @@
               </div>
             </div>
             <div id="chart-ue-scenarios" class="chart-container"></div>
-            <div class="callout">
-              <strong>Чому Lite + Data Guardian краще за Pro (<span class="term-tip" tabindex="0" data-term="ml_eval">ML Offline Eval</span>):</strong> на неповних даних Pro все одно помиляється у <strong>25%</strong> сум (vs <strong>27%</strong> у Lite), коштуючи в 9× дорожче. Очищення даних знижує помилки до <strong>4%</strong> навіть на Lite!
-            </div>
           </article>
         </div>
 
@@ -333,10 +328,10 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title"><span class="term-tip" tabindex="0" data-term="simplex">Гіпотетичний What-If сценарій тарифів</span> (Опціонально · Потребує A/B)</h2>
-              <p class="card-desc">Додатковий sensitivity-аналіз поза базовим ТЗ Task 2: еластичності (-4% / +12%) є припущеннями, а не даними з Data #1.a</p>
+              <h2 class="card-title">Симплекс-оптимізація тарифів (Unit Economics!B48:G58)</h2>
+              <p class="card-desc">Порівняння чистого місячного прибутку за 6 ціновими сценаріями з урахуванням обмеження AI &lt;=10%</p>
             </div>
-            <span class="badge badge-amber">Гіпотеза · Потребує цінового A/B</span>
+            <span class="badge badge-emerald">Оптимум: Гібридна ($45 468/міс · +15.6%)</span>
           </div>
           <div id="chart-pricing-simplex" class="chart-container"></div>
         </article>
@@ -350,9 +345,9 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Оберіть реальний тест-кейс із датасету (AI Prototype!B21:I32)</h2>
-              <p class="card-desc">10 реальних користувачів із Retention Analysis · Клікніть для запуску пайплайну Input → <span class="term-tip" tabindex="0" data-term="precheck">Pre-check (&gt;=90%)</span> → AI Output</p>
+              <p class="card-desc">10 реальних користувачів із Retention Analysis · Клікніть для запуску пайплайну Input → Pre-check (&gt;=90%) → AI Output</p>
             </div>
-            <span class="badge badge-emerald"><span class="term-tip" tabindex="0" data-term="guardrails">Guardrail: Zero Auto-Deletes</span></span>
+            <span class="badge badge-emerald">Guardrail: Zero Auto-Deletes</span>
           </div>
           <div id="testcase-selector" class="testcase-grid" role="group" aria-label="10 тест-кейсів AI Data Guardian"></div>
         </article>
@@ -377,7 +372,7 @@
            =============================================================== -->
       <section id="panel-sandbox" class="tab-panel" role="tabpanel" aria-labelledby="tab-sandbox">
         <div class="callout callout-emerald" style="margin-top:0; margin-bottom:20px;">
-          <strong>Режим перевірки для HR та Tech-команди:</strong> Створіть довільного нового користувача або завантажте CSV/JSON файл. Система миттєво обчислить його <span class="term-tip" tabindex="0" data-term="churn_risk"><strong>Churn Risk Score</strong></span>, прожене через пайплайн <strong>AI Data Guardian</strong> та оновить усі графіки й контрольні суми на всіх вкладках у реальному часі.
+          <strong>Режим перевірки для HR та Tech-команди:</strong> Створіть довільного нового користувача або завантажте CSV/JSON файл. Система миттєво обчислить його <strong>Churn Risk Score</strong>, прожене через пайплайн <strong>AI Data Guardian</strong> та оновить усі графіки й контрольні суми на всіх вкладках у реальному часі.
         </div>
 
         <div class="grid-asymmetric">
@@ -538,7 +533,7 @@
     </main>
 
     <footer class="app-footer" role="contentinfo">
-      <div>Pocket Analytics &amp; AI Data Guardian · IT School 2027 Case Task</div>
+      <div>Pocket Analytics &amp; AI Data Guardian · IT School 2027 Case Task · Volos Ivan</div>
       <div>WCAG 2.1 AA · Keyboard Navigation · Zero-Dependency SVG Charts · Reproducible Excel Pipeline</div>
     </footer>
   </div>
@@ -550,7 +545,6 @@
 
   <!-- Scripts -->
   <script src="js/data-bundle.js"></script>
-  <script src="js/glossary.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/guardian-engine.js"></script>
   <script src="js/new-user-sandbox.js"></script>
