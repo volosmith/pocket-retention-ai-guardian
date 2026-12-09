@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Інтерактивний аналітичний дешборд утримання та AI Data Guardian для кейсу Pocket (IT School 2027 Case Task)." />
+  <title>Pocket — Retention Analytics & AI Data Guardian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
+  <div id="a11y-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">P</div>
+        <div>
+          <h1 class="brand-title">
+            Pocket · Retention &amp; AI Data Guardian
+            <span class="badge badge-indigo">IT School 2027 Case Task</span>
+          </h1>
+          <p class="brand-subtitle">Інтерактивний аудит утримання, юніт-економіка та живий симулятор AI-рішення</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="header-checksum" class="checksum-badge" title="Контрольна сума цілісності даних із Google Sheets">
+          <span class="checksum-dot" aria-hidden="true"></span>
+          400 юзерів · 355 платних · 82 скасування
+        </div>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-pressed="false">
+          ☀️ Світла тема
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Accessible Navigation -->
+    <nav class="nav-tabs" role="tablist" aria-label="Розділи аналітичного дешборду">
+      <button type="button" role="tab" id="tab-summary" class="tab-btn" data-tab="summary" aria-selected="true" aria-controls="panel-summary" tabindex="0">
+        📊 Executive Summary &amp; Funnel
+      </button>
+      <button type="button" role="tab" id="tab-retention" class="tab-btn" data-tab="retention" aria-selected="false" aria-controls="panel-retention" tabindex="-1">
+        🔍 Retention &amp; Tech Explorer
+      </button>
+      <button type="button" role="tab" id="tab-economics" class="tab-btn" data-tab="economics" aria-selected="false" aria-controls="panel-economics" tabindex="-1">
+        💰 Unit Economics Simulator
+      </button>
+      <button type="button" role="tab" id="tab-guardian" class="tab-btn" data-tab="guardian" aria-selected="false" aria-controls="panel-guardian" tabindex="-1">
+        🛡️ AI Data Guardian Demo <span class="tab-pill-count">10</span>
+      </button>
+      <button type="button" role="tab" id="tab-sandbox" class="tab-btn" data-tab="sandbox" aria-selected="false" aria-controls="panel-sandbox" tabindex="-1">
+        🧪 New User Sandbox <span id="sandbox-count-pill" class="tab-pill-count">Live</span>
+      </button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <!-- ===============================================================
+           PANEL 1: EXECUTIVE SUMMARY & FUNNEL
+           =============================================================== -->
+      <section id="panel-summary" class="tab-panel active" role="tabpanel" aria-labelledby="tab-summary">
+        <div class="kpi-grid">
+          <article class="kpi-card" style="--kpi-accent: var(--accent-cyan);">
+            <div class="kpi-label">Усього користувачів (Data #1.a)</div>
+            <div class="kpi-value" id="kpi-total-users">400</div>
+            <div class="kpi-sub" id="kpi-total-sub">5 633 подій · 342 AI-інсайти</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-indigo);">
+            <div class="kpi-label">Платних користувачів</div>
+            <div class="kpi-value" id="kpi-paid-users">355</div>
+            <div class="kpi-sub" id="kpi-paid-sub">88.8% конверсія з тріалу</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-primary);">
+            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="first_renewal">Базовий First Renewal Rate</span></div>
+            <div class="kpi-value" id="kpi-renewal-rate">71.0%</div>
+            <div class="kpi-sub" id="kpi-renewal-sub">252 із 355 платних продовжили</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-danger);">
+            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="tech_churn">Частка тех. скасувань</span></div>
+            <div class="kpi-value" id="kpi-tech-churn">34.1%</div>
+            <div class="kpi-sub" id="kpi-tech-sub">28 із 82 скасувань (вище за ціну 19.5%)</div>
+          </article>
+        </div>
+
+        <div class="grid-asymmetric">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Воронка конверсії та втрат (Customer Retention Funnel)</h2>
+                <p class="card-desc">Точний розподіл із Retention Analysis!B50:F57 · Наведіть або сфокусуйтесь (Tab) на смузі для деталей</p>
+              </div>
+              <span class="badge badge-cyan">Динамічний перерахунок</span>
+            </div>
+            <div id="chart-funnel" class="chart-container"></div>
+            <div class="callout callout-danger">
+              <strong>Головний інсайт аудиту:</strong> Із 103 втрачених платних користувачів <strong>77 (74.8% втрат)</strong> мали щонайменше одну технічну аномалію (<code>sync_failed</code>, дублікати або правки категорій).
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Причини скасування підписки</h2>
+                <p class="card-desc">Червоним виділено 5 технічних причин (сумарно 34.1%)</p>
+              </div>
+              <span class="badge badge-danger">Tech #1 Driver</span>
+            </div>
+            <div id="chart-cancel-reasons" class="chart-container"></div>
+          </article>
+        </div>
+
+        <!-- Product & Experiment Roadmap -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Продуктове рішення та план A/B-експерименту</h2>
+              <p class="card-desc">AI Data Guardian (Lite, 4 проактивні перевірки/міс) — захист довіри до балансу без автовидалень</p>
+            </div>
+            <span class="badge badge-emerald">Готово до A/B 50/50</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:0;">
+            <div class="kv-list">
+              <div class="kv-item"><span>Дизайн експерименту</span><span class="kv-val">A/B 50/50</span></div>
+              <div class="kv-item"><span>Стратифікація</span><span class="kv-val">DE + budgeting</span></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="first_renewal">Основна метрика</span></span><span class="kv-val">First Renewal (+5 п.п.)</span></div>
+              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="breakeven">Точка беззбитковості</span></span><span class="kv-val">+0.01 п.п. (Lite)</span></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="guardrails">Guardrail: AI-бюджет</span></span><span class="kv-val">7.5% (&lt;=10% ліміту)</span></div>
+              <div class="kv-item"><span><span class="term-tip" tabindex="0" data-term="ml_eval">ML Offline Eval</span></span><span class="kv-val">27% → 4% помилок</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===============================================================
+           PANEL 2: RETENTION & TECH ISSUES EXPLORER
+           =============================================================== -->
+      <section id="panel-retention" class="tab-panel" role="tabpanel" aria-labelledby="tab-retention">
+        <!-- Cross-Filter Bar -->
+        <div class="filter-bar" role="region" aria-label="Фільтри когорти">
+          <div class="filter-group">
+            <label for="filter-country" class="filter-label">Країна:</label>
+            <select id="filter-country" class="select-input">
+              <option value="ALL">Усі країни</option>
+              <option value="DE">DE — Німеччина (зона ризику)</option>
+              <option value="PL">PL — Польща</option>
+              <option value="UK">UK — Велика Британія</option>
+              <option value="ES">ES — Іспанія (лідер)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-goal" class="filter-label">Ціль онбордингу:</label>
+            <select id="filter-goal" class="select-input">
+              <option value="ALL">Усі цілі</option>
+              <option value="budgeting">budgeting (зона ризику)</option>
+              <option value="expense_tracking">expense_tracking</option>
+              <option value="saving">saving</option>
+              <option value="subscriptions">subscriptions</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-bank" class="filter-label">Спосіб імпорту:</label>
+            <select id="filter-bank" class="select-input">
+              <option value="ALL">Усі</option>
+              <option value="1">Банк підключено (1)</option>
+              <option value="0">Ручне введення (0)</option>
+            </select>
+          </div>
+
+          <button type="button" id="btn-reset-filters" class="btn btn-ghost btn-sm">Скинути фільтри</button>
+          <span id="explorer-cohort-summary" style="margin-left:auto;font-size:0.84rem;color:var(--text-secondary);"></span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Вплив технічних проблем на First Renewal Rate</h2>
+                <p class="card-desc">Без техпроблем — 85.3%, але дублікати обвалюють утримання до 46.9% (-38.4 п.п.)</p>
+              </div>
+              <span class="badge badge-danger">-38.4 п.п. макс. падіння</span>
+            </div>
+            <div id="chart-tech-impact" class="chart-container"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Спростування гіпотези AI Insights (<span class="term-tip" tabindex="0" data-term="confounding">Confounding</span>)</h2>
+                <p class="card-desc">Стовпці: First Renewal (%) · Червона лінія: частка збоїв <span class="term-tip" tabindex="0" data-term="sync_failed">sync_failed</span> (%)</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Стратифікація AI Insights">
+                <button type="button" class="segmented-btn" data-ai-strat="all" aria-pressed="true">Усі</button>
+                <button type="button" class="segmented-btn" data-ai-strat="gte10" aria-pressed="false">&gt;=10 транз.</button>
+                <button type="button" class="segmented-btn" data-ai-strat="clean_vs_tech" aria-pressed="false">Чисті vs Техзбій</button>
+              </div>
+            </div>
+            <div id="chart-ai-confounding" class="chart-container"></div>
+            <div id="ai-confounding-note" class="callout"></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">First Renewal за країнами</h2>
+                <p class="card-desc">Динамічний перерахунок по всіх 400 (+Sandbox) профілях</p>
+              </div>
+            </div>
+            <div id="chart-segments-country" class="chart-container"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">First Renewal за ціллю онбордингу</h2>
+                <p class="card-desc">Користувачі з ціллю budgeting найбільш чутливі до спотворення балансу</p>
+              </div>
+            </div>
+            <div id="chart-segments-goal" class="chart-container"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PANEL 3: UNIT ECONOMICS SIMULATOR
+           =============================================================== -->
+      <section id="panel-economics" class="tab-panel" role="tabpanel" aria-labelledby="tab-economics">
+        <div class="kpi-grid">
+          <article class="kpi-card" style="--kpi-accent: var(--accent-primary);">
+            <div class="kpi-label">Вартість AI-фічі / юзера</div>
+            <div class="kpi-value" id="ue-feature-cost">$0.0039</div>
+            <div class="kpi-sub" id="ue-feature-total">$20.37/міс на 5 223 юзерів</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-cyan);">
+            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="ltv_4m">Додатковий LTV (4 міс)</span></div>
+            <div class="kpi-value" id="ue-ltv-val">$30.13</div>
+            <div class="kpi-sub" id="ue-margin-sub">Маржа $7.53/міс × 4 міс</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-indigo);">
+            <div class="kpi-label"><span class="term-tip" tabindex="0" data-term="breakeven">Точка беззбитковості</span></div>
+            <div class="kpi-value" id="ue-breakeven-val">+0.01 п.п.</div>
+            <div class="kpi-sub" id="ue-breakeven-sub">Окупається миттєво</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: var(--accent-amber);">
+            <div class="kpi-label">Чистий LTV-ефект (ROI)</div>
+            <div class="kpi-value" id="ue-net-roi">+$7,847</div>
+            <div class="kpi-sub" id="ue-net-roi-sub">+261 збережених продовжень</div>
+          </article>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Interactive Controls + Budget Gauge -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Інтерактивний симулятор параметрів AI</h2>
+                <p class="card-desc">Змінюйте модель LLM, частоту перевірок та очікуваний приріст утримання</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Вибір LLM моделі">
+                <button type="button" class="segmented-btn" data-ue-model="lite" aria-pressed="true">Lite ($0.35/$1.50)</button>
+                <button type="button" class="segmented-btn" data-ue-model="pro" aria-pressed="false">Pro ($3/$15)</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:0; align-items:center;">
+              <div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <label for="ue-calls" class="slider-label">Проактивних перевірок / міс</label>
+                    <span id="ue-calls-val" class="slider-val">4 викл./міс</span>
+                  </div>
+                  <input type="range" id="ue-calls" min="1" max="30" step="1" value="4" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <label for="ue-lift" class="slider-label">Очікуваний приріст Renewal</label>
+                    <span id="ue-lift-val" class="slider-val">+5.0 п.п.</span>
+                  </div>
+                  <input type="range" id="ue-lift" min="0.5" max="12" step="0.5" value="5" />
+                </div>
+
+                <div class="slider-row" style="margin-bottom:0;">
+                  <div class="slider-header">
+                    <label for="ue-price" class="slider-label">Ціна підписки (Gross USD)</label>
+                    <span id="ue-price-val" class="slider-val">$9.99</span>
+                  </div>
+                  <input type="range" id="ue-price" min="7.99" max="14.99" step="0.5" value="9.99" />
+                </div>
+              </div>
+
+              <div style="text-align:center;">
+                <div id="chart-budget-gauge"></div>
+                <p class="card-desc">Ліміт AI-бюджету = <strong>10% <span class="term-tip" tabindex="0" data-term="net_revenue">Net Revenue</span></strong> (вкл. $0.06 поточного AI Insights)</p>
+                <p class="card-desc" style="font-family:var(--font-mono);font-size:0.74rem;margin-top:6px;">Токени Guardian: 1 500 in / 300 out (дельта подій) vs Coach: 12 000 in / 600 out</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scenario Comparison -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Порівняння сценаріїв (% AI-бюджету)</h2>
+                <p class="card-desc">Daily AI Coach Pro перевищує ліміт у 1.66× (166.0% — FAIL)</p>
+              </div>
+            </div>
+            <div id="chart-ue-scenarios" class="chart-container"></div>
+            <div class="callout">
+              <strong>Чому Lite + Data Guardian краще за Pro (<span class="term-tip" tabindex="0" data-term="ml_eval">ML Offline Eval</span>):</strong> на неповних даних Pro все одно помиляється у <strong>25%</strong> сум (vs <strong>27%</strong> у Lite), коштуючи в 9× дорожче. Очищення даних знижує помилки до <strong>4%</strong> навіть на Lite!
+            </div>
+          </article>
+        </div>
+
+        <!-- Simplex Pricing Optimization -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title"><span class="term-tip" tabindex="0" data-term="simplex">Гіпотетичний What-If сценарій тарифів</span> (Опціонально · Потребує A/B)</h2>
+              <p class="card-desc">Додатковий sensitivity-аналіз поза базовим ТЗ Task 2: еластичності (-4% / +12%) є припущеннями, а не даними з Data #1.a</p>
+            </div>
+            <span class="badge badge-amber">Гіпотеза · Потребує цінового A/B</span>
+          </div>
+          <div id="chart-pricing-simplex" class="chart-container"></div>
+        </article>
+      </section>
+
+      <!-- ===============================================================
+           PANEL 4: AI DATA GUARDIAN INTERACTIVE DEMO
+           =============================================================== -->
+      <section id="panel-guardian" class="tab-panel" role="tabpanel" aria-labelledby="tab-guardian">
+        <article class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Оберіть реальний тест-кейс із датасету (AI Prototype!B21:I32)</h2>
+              <p class="card-desc">10 реальних користувачів із Retention Analysis · Клікніть для запуску пайплайну Input → <span class="term-tip" tabindex="0" data-term="precheck">Pre-check (&gt;=90%)</span> → AI Output</p>
+            </div>
+            <span class="badge badge-emerald"><span class="term-tip" tabindex="0" data-term="guardrails">Guardrail: Zero Auto-Deletes</span></span>
+          </div>
+          <div id="testcase-selector" class="testcase-grid" role="group" aria-label="10 тест-кейсів AI Data Guardian"></div>
+        </article>
+
+        <div id="guardian-pipeline-view"></div>
+
+        <article class="card" style="margin-top:20px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title" style="font-size:0.96rem;">Журнал симуляції користувацьких дій (Audit Trail)</h3>
+              <p class="card-desc">Натискайте «Підтвердити в 1 клік» або «Відмінити» вище, щоб перевірити роботу guardrails</p>
+            </div>
+          </div>
+          <div id="guardian-action-log" class="kv-list">
+            <div class="kv-item"><span>Очікування взаємодії користувача з AI Data Guardian...</span></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===============================================================
+           PANEL 5: NEW USER SANDBOX (HR / TECH TEAM VERIFICATION)
+           =============================================================== -->
+      <section id="panel-sandbox" class="tab-panel" role="tabpanel" aria-labelledby="tab-sandbox">
+        <div class="callout callout-emerald" style="margin-top:0; margin-bottom:20px;">
+          <strong>Режим перевірки для HR та Tech-команди:</strong> Створіть довільного нового користувача або завантажте CSV/JSON файл. Система миттєво обчислить його <span class="term-tip" tabindex="0" data-term="churn_risk"><strong>Churn Risk Score</strong></span>, прожене через пайплайн <strong>AI Data Guardian</strong> та оновить усі графіки й контрольні суми на всіх вкладках у реальному часі.
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Form Builder -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Конструктор нового користувача</h2>
+                <p class="card-desc">Або оберіть готовий пресет для швидкого тестування</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" data-preset="de_budget_sync">DE Sync Fail</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-preset="dup_crisis">Дублікати</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-preset="clean_es">Чистий ES</button>
+              </div>
+            </div>
+
+            <form id="sandbox-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="sb-country">Країна</label>
+                  <select id="sb-country" class="select-input">
+                    <option value="DE">DE (Німеччина)</option>
+                    <option value="PL">PL (Польща)</option>
+                    <option value="UK">UK (Велика Британія)</option>
+                    <option value="ES">ES (Іспанія)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-goal">Ціль онбордингу</label>
+                  <select id="sb-goal" class="select-input">
+                    <option value="budgeting">budgeting</option>
+                    <option value="expense_tracking">expense_tracking</option>
+                    <option value="saving">saving</option>
+                    <option value="subscriptions">subscriptions</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-bank">Банк підключено</label>
+                  <select id="sb-bank" class="select-input">
+                    <option value="1">Так (1 — Автоімпорт)</option>
+                    <option value="0">Ні (0 — Ручне введення)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-initial-payment">Перша оплата</label>
+                  <select id="sb-initial-payment" class="select-input">
+                    <option value="paid">paid</option>
+                    <option value="failed">failed</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-first-renewal">First Renewal</label>
+                  <select id="sb-first-renewal" class="select-input">
+                    <option value="cancelled">cancelled</option>
+                    <option value="paid">paid</option>
+                    <option value="failed">failed</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-cancel-reason">Причина скасування</label>
+                  <select id="sb-cancel-reason" class="select-input">
+                    <option value="bank_connection_unreliable">bank_connection_unreliable (Tech)</option>
+                    <option value="duplicate_expenses">duplicate_expenses (Tech)</option>
+                    <option value="missing_transactions">missing_transactions (Tech)</option>
+                    <option value="wrong_spending_categories">wrong_spending_categories (Tech)</option>
+                    <option value="price">price</option>
+                    <option value="no_answer">no_answer</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-txns">Транзакцій (14 дн.)</label>
+                  <input type="number" id="sb-txns" class="text-input" value="12" min="0" max="200" />
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-sync">Збоїв sync_failed</label>
+                  <input type="number" id="sb-sync" class="text-input" value="2" min="0" max="20" />
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-dup">Дублікатів</label>
+                  <input type="number" id="sb-dup" class="text-input" value="1" min="0" max="20" />
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-cat">Правок категорій</label>
+                  <input type="number" id="sb-cat" class="text-input" value="1" min="0" max="30" />
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-tickets">Тікетів саппорту</label>
+                  <input type="number" id="sb-tickets" class="text-input" value="1" min="0" max="10" />
+                </div>
+
+                <div class="form-field">
+                  <label for="sb-ai">Відкриттів AI Insights</label>
+                  <input type="number" id="sb-ai" class="text-input" value="0" min="0" max="20" />
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">+ Додати користувача до живого датасету</button>
+                <button type="button" id="btn-generate-batch" class="btn">⚡ Згенерувати +10 тест-юзерів</button>
+                <button type="button" id="btn-reset-baseline" class="btn btn-danger">↺ Скинути до базових 400</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Live Scoring & AI Guardian Output -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Живий скоринг та реакція AI Data Guardian</h2>
+                <p class="card-desc">Оновлюється миттєво при кожній зміні параметрів зліва</p>
+              </div>
+              <span class="badge badge-cyan">Real-time Engine</span>
+            </div>
+            <div id="sandbox-live-result"></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <!-- Batch CSV/JSON Import -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Пакетний імпорт нових юзерів (CSV / JSON)</h2>
+                <p class="card-desc">Завантажте власний файл, щоб перевірити перерахунок усіх метрик дешборду</p>
+              </div>
+              <button type="button" id="btn-download-csv" class="btn btn-ghost btn-sm">⬇ Шаблон CSV</button>
+            </div>
+            <div id="sandbox-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Завантажити CSV або JSON файл із новими користувачами">
+              <p style="margin:0 0 6px;font-weight:600;">Перетягніть CSV або JSON файл сюди або натисніть для вибору</p>
+              <p class="card-desc" style="margin:0;">Підтримуються колонки з Data #1.a + transactions, sync_failed, duplicates, cat_corrected</p>
+              <input type="file" id="sandbox-file-input" accept=".csv,.json" class="sr-only" />
+            </div>
+          </article>
+
+          <!-- Live Cohort Impact Diff -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Вплив нових юзерів на когорту (Baseline vs Live)</h2>
+                <p class="card-desc">Порівняння еталонної вибірки (400) із поточним станом датасету</p>
+              </div>
+            </div>
+            <div id="sandbox-cohort-diff"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <div>Pocket Analytics &amp; AI Data Guardian · IT School 2027 Case Task</div>
+      <div>WCAG 2.1 AA · Keyboard Navigation · Zero-Dependency SVG Charts · Reproducible Excel Pipeline</div>
+    </footer>
+  </div>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data-bundle.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/guardian-engine.js"></script>
+  <script src="js/new-user-sandbox.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
