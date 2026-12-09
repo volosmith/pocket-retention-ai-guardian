@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" role="img" aria-label="Pocket Retention Analytics &amp; AI Data Guardian Dashboard">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#949ba8" opacity="0.22" />
+    </pattern>
+    <radialGradient id="glow" cx="76%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#13151a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <style>
+    .bg { fill: #13151a; }
+    .border { fill: none; stroke: #2a2f3a; stroke-width: 1.5; }
+    .panel { fill: #1b1e26; stroke: #2a2f3a; stroke-width: 1.1; }
+    .eyebrow {
+      font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+      fill: #fbbf24;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .title {
+      font: 700 30px Georgia, "Times New Roman", serif;
+      fill: #f2f3f5;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font: 400 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+      fill: #949ba8;
+    }
+    .mini {
+      font: 600 9px ui-monospace, SFMono-Regular, Menlo, monospace;
+      fill: #949ba8;
+      letter-spacing: 0.7px;
+    }
+    .node-dot {
+      fill: #34d399;
+      animation: blink 2.4s ease-in-out infinite;
+    }
+    .bar-bg { fill: #13151a; }
+    .bar-1 { fill: #38bdf8; opacity: 0.85; animation: bar-breathe 3.4s ease-in-out infinite; }
+    .bar-2 { fill: #fbbf24; opacity: 0.85; animation: bar-breathe 3.4s ease-in-out 0.35s infinite; }
+    .bar-3 { fill: #34d399; opacity: 0.9; animation: bar-breathe 3.4s ease-in-out 0.7s infinite; }
+
+    .stage-box { fill: #13151a; stroke: #2a2f3a; stroke-width: 1; }
+    .stage-guard {
+      fill: rgba(52, 211, 153, 0.12);
+      stroke: #34d399;
+      stroke-width: 1.2;
+      animation: guard-pulse 2.8s ease-in-out infinite;
+    }
+    .wire {
+      stroke: #38bdf8;
+      stroke-width: 1.4;
+      stroke-dasharray: 4 4;
+      animation: flow 1.3s linear infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+    @keyframes bar-breathe {
+      0%, 100% { opacity: 0.65; }
+      50%      { opacity: 1; }
+    }
+    @keyframes guard-pulse {
+      0%, 100% { stroke-opacity: 0.45; }
+      50%      { stroke-opacity: 1; }
+    }
+    @keyframes flow {
+      from { stroke-dashoffset: 16; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .node-dot, .bar-1, .bar-2, .bar-3, .stage-guard, .wire { animation: none; opacity: 0.85; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="898" height="188" rx="14" />
+  <rect x="1" y="1" width="898" height="188" rx="14" fill="url(#grid)" />
+  <rect x="1" y="1" width="898" height="188" rx="14" fill="url(#glow)" />
+  <rect class="border" x="1" y="1" width="898" height="188" rx="14" />
+
+  <!-- Left Editorial Telemetry -->
+  <circle class="node-dot" cx="46" cy="46" r="4" />
+  <text class="eyebrow" x="60" y="50">RETENTION ANALYTICS · AI DATA GUARDIAN</text>
+  <text class="title" x="42" y="100">Pocket Retention &amp; AI Guardian</text>
+  <text class="subtitle" x="42" y="134">Funnel · Unit Economics · &gt;=90% Pre-Check · WCAG 2.1 AA</text>
+
+  <!-- Right Funnel & Guardrail Visualizer -->
+  <g transform="translate(576, 22)">
+    <rect class="panel" x="0" y="0" width="286" height="146" rx="10" />
+    <text class="mini" x="14" y="19">FUNNEL &amp; GUARDRAIL</text>
+    <text class="mini" x="224" y="19" fill="#34d399">WCAG AA</text>
+
+    <!-- Funnel Bars -->
+    <rect class="bar-bg" x="14" y="30" width="136" height="10" rx="3" />
+    <rect class="bar-1" x="14" y="30" width="136" height="10" rx="3" />
+    <text class="mini" x="158" y="38" fill="#38bdf8">400 USERS</text>
+
+    <rect class="bar-bg" x="14" y="46" width="136" height="10" rx="3" />
+    <rect class="bar-2" x="14" y="46" width="121" height="10" rx="3" />
+    <text class="mini" x="158" y="54" fill="#fbbf24">355 PAID (88.8%)</text>
+
+    <rect class="bar-bg" x="14" y="62" width="136" height="10" rx="3" />
+    <rect class="bar-3" x="14" y="62" width="86" height="10" rx="3" />
+    <text class="mini" x="158" y="70" fill="#34d399">252 RENEW (71%)</text>
+
+    <!-- AI Guardian Pipeline -->
+    <rect class="stage-box" x="14" y="84" width="62" height="24" rx="5" />
+    <text class="mini" x="28" y="99" fill="#f2f3f5">INPUT</text>
+
+    <line class="wire" x1="76" y1="96" x2="100" y2="96" />
+
+    <rect class="stage-guard" x="100" y="84" width="76" height="24" rx="5" />
+    <text class="mini" x="115" y="99" fill="#34d399">&gt;=90% OK</text>
+
+    <line class="wire" x1="176" y1="96" x2="200" y2="96" />
+
+    <rect class="stage-box" x="200" y="84" width="72" height="24" rx="5" />
+    <text class="mini" x="216" y="99" fill="#38bdf8">AI OUT</text>
+
+    <!-- Footer Telemetry -->
+    <line x1="14" y1="120" x2="272" y2="120" stroke="#2a2f3a" stroke-width="1" />
+    <text class="mini" x="14" y="135">AI &lt;=10% REV</text>
+    <text class="mini" x="118" y="135">10 CASES</text>
+    <text class="mini" x="212" y="135" fill="#fbbf24">0 KB DEPS</text>
+  </g>
+</svg>
